@@ -134,3 +134,6 @@ let reference_token_name = cip68_100(asset_name)
 Please refer to the [hosted documentation](https://sidan-lab.github.io/vodka/).
 
 ![Alt](https://repobeats.axiom.co/api/embed/54410212b620c3299be792bde8965a3371348895.svg "Repobeats analytics image")
+
+
+<!-- GitHoney Preprod workflow test -->
