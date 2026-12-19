@@ -119,6 +119,26 @@ await txBuilder
   .complete();
 ```
 
+## Example: testing a validator that reads reference inputs
+
+[`lib/mocktail/example_reference_inputs.ak`](./lib/mocktail/example_reference_inputs.ak) is a runnable, self-contained example showing how to use Mocktail's `ref_tx_in`, `ref_tx_in_inline_datum` and `complete()` helpers to build a transaction for a small Aiken spending validator that reads an inline datum from a reference input.
+
+The example covers three test outcomes:
+
+1. `accept_expected_inline_datum` — the validator accepts a transaction whose reference input carries the expected inline datum
+2. `reject_missing_reference_input` — the validator rejects a transaction without any reference input
+3. `reject_wrong_value_inline_datum` — the validator rejects a transaction whose reference input carries an inline datum with the wrong value
+
+Run the tests from the repository root:
+
+```sh
+aiken check
+```
+
+Aiken type-checks the project and runs every `test` block it finds; the run must end with `0 errors`, and `aiken check` exits non-zero if any test fails.
+
+Note: running tests requires a current Aiken release (verified with v1.1.24). The `v1.1.9` pinned in `aiken.toml` type-checks the project but does not enforce `test` block outcomes in non-interactive mode (it exits 0 even when a test fails).
+
 ## CIP Support
 
 All CIP supporting utility can be imported under `cip`
