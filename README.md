@@ -119,6 +119,32 @@ await txBuilder
   .complete();
 ```
 
+### Test an inline datum on a reference input
+
+The [reference input example](validators/reference_input.ak) tests a spending
+validator that reads a configuration UTxO without spending it. The validator
+looks up the configured transaction ID and output index in
+`tx.reference_inputs` and accepts only the inline integer `1`.
+
+From the repository root, run all three cases with Aiken v1.1.9:
+
+```sh
+aiken check -D -m 'reference_input.{}'
+```
+
+| Fixture | Validator result |
+| --- | --- |
+| `fixture(True, 1)` | Accepts the expected version |
+| `fixture(False, 1)` | Rejects the missing reference input |
+| `fixture(True, 2)` | Rejects the wrong version |
+
+In the fixture, `ref_tx_in` queues the reference input. Call
+`ref_tx_in_inline_datum` immediately afterwards to attach the version to that
+input. Both helpers skip their step when the flag is `False`. Finally,
+`complete()` returns the transaction passed to `version_gate.spend`.
+The two rejection tests assert that the handler returns `False`, so all
+three tests should pass.
+
 ## CIP Support
 
 All CIP supporting utility can be imported under `cip`
